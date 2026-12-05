@@ -35,6 +35,11 @@ const userRepository = {
         )
 
         return resultado;
+    },
+    selecionarPorEmail: async (email) => {
+        const sql = 'SELECT id, name, email, password FROM users WHERE email = ?';
+        const rows = await pool.execute(sql, [email]);
+        return rows[0][0];
     }
 };
 

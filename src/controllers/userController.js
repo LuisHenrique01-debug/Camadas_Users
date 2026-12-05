@@ -21,7 +21,10 @@ const userController = {
     criar: async ( req, res ) => {
         const { name, email, password } = req.body;
         
-        const user = new User(name, email, password);
+        const hashedPassword = await userService.hashPassword(password);
+
+        const user = new User(name, email, hashedPassword);
+
 
         try {
             const resultado = await userService.criarusuario(user);
